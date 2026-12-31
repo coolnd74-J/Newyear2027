@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>2027 새해 인사 · 더지원 식구 여러분께</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 새해 인사 · 더지원 식구 여러분께">
+<meta property="og:description" content="어린양 세 마리를 탭해 새해 카드를 열어 보세요 🐑✨">
+<meta property="og:image" content="https://coolnd74-j.github.io/Newyear2027/lambs/lambs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:url" content="https://coolnd74-j.github.io/Newyear2027/lambs/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 새해 인사 · 더지원 식구 여러분께">
+<meta name="twitter:description" content="어린양 세 마리를 탭해 새해 카드를 열어 보세요 🐑✨">
+<meta name="twitter:image" content="https://coolnd74-j.github.io/Newyear2027/lambs/lambs.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&family=Hahmlet:wght@500;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /*
+    Material exploration (three distinct forms):
+    1. Warm golden-sunset meadow heirloom keepsake card (glowing twilight apricot/gold ground, framed storybook illustration of the three lambs, golden bell chime & stardust fireworks)
+    2. Winter porcelain snow-globe keepsake (cool frosted glass, pale blue twilight)
+    3. Embroidered red velvet holiday pouch (deep crimson fabric, gold thread)
+
+    Chosen: 1. Warm golden-sunset meadow heirloom keepsake card — matches the exact golden-hour sunset sky and champagne-gold foil in the Dragon · J-SUN · LJS lambs illustration seamlessly edge-to-edge.
+  */
+
+  :root {
+    --bg-top: #2c1e16;
+    --bg-mid: #6e4830;
+    --bg-bot: #3d271b;
+    --cream: #fdf7ec;
+    --muted: rgba(253, 247, 236, 0.78);
+    --gold: #f6d88f;
+    --gold-deep: #c9943d;
+    --gold-soft: rgba(246, 216, 143, 0.16);
+    --card-bg: linear-gradient(160deg, rgba(64, 42, 29, 0.94), rgba(34, 21, 14, 0.97));
+    --card-border: rgba(246, 216, 143, 0.45);
+    --btn-bg: linear-gradient(135deg, #f9e1a3, #cc963d);
+    --btn-text: #2a180d;
+    --font-display: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
+    --font-serif-kr: 'Hahmlet', 'Pretendard', serif;
+    --font-body: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-top);
+    color: var(--cream);
+    font-family: var(--font-body);
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 95% 60% at 50% 42%, var(--bg-mid) 0%, var(--bg-bot) 62%, var(--bg-top) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: max(20px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+  }
+
+  #fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Ambient golden bokeh glow */
+  .sun-glow {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, 120vw);
+    height: min(380px, 70vw);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 224, 158, 0.24) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Landing Header */
+  .hero-header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    margin-top: clamp(6px, 2.5vh, 22px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--gold-soft);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+  .hero-title {
+    margin: 12px 0 6px;
+    font-family: var(--font-serif-kr);
+    font-size: clamp(23px, 5.8vw, 34px);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.38);
+  }
+  .hero-title .gold-num {
+    font-family: var(--font-display);
+    background: linear-gradient(135deg, #fff6de 0%, var(--gold) 50%, var(--gold-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  /* Center Storybook Frame */
+  .hero-center {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 440px;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    transition: opacity 0.45s ease, transform 0.55s ease;
+  }
+
+  .art-frame {
+    position: relative;
+    width: 100%;
+    padding: 9px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(249, 224, 158, 0.55), rgba(162, 114, 48, 0.35), rgba(249, 224, 158, 0.48));
+    box-shadow:
+      0 22px 54px rgba(0, 0, 0, 0.48),
+      0 0 38px rgba(246, 216, 143, 0.16);
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+  .art-frame:active {
+    transform: scale(0.97);
+  }
+  .art-frame.bounce {
+    animation: gentleHop 0.52s cubic-bezier(0.22, 1.35, 0.4, 1);
+  }
+  @keyframes gentleHop {
+    0%   { transform: scale(1) translateY(0); }
+    35%  { transform: scale(1.03) translateY(-10px); }
+    70%  { transform: scale(0.99) translateY(2px); }
+    100% { transform: scale(1) translateY(0); }
+  }
+  .art-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    object-fit: cover;
+  }
+
+  /* Subtle floating tap hint on image corner */
+  .tap-hint {
+    position: absolute;
+    left: 50%;
+    bottom: -13px;
+    transform: translateX(-50%);
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+    animation: pillFloat 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes pillFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-4px); }
+  }
+
+  /* Name tags row */
+  .lamb-tags {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .lamb-tag {
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(246, 216, 143, 0.36);
+    background: rgba(246, 216, 143, 0.1);
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .open-btn {
+    width: 100%;
+    max-width: 260px;
+    min-height: 48px;
+    border-radius: 999px;
+    border: none;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+    transition: transform 0.16s ease;
+  }
+  .open-btn:active { transform: scale(0.96); }
+
+  .hero-footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    margin-bottom: 4px;
+    transition: opacity 0.4s ease;
+  }
+  .sender-line {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+  .sender-line strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* Hide landing on reveal */
+  .stage.revealed .hero-header,
+  .stage.revealed .hero-center,
+  .stage.revealed .hero-footer {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-16px) scale(0.96);
+  }
+
+  /* Greeting Card Overlay */
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: max(18px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(26px) scale(0.93);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .stage.revealed .card-overlay {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .greeting-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    padding: 16px;
+    border-radius: 26px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow:
+      0 26px 64px rgba(0, 0, 0, 0.56),
+      inset 0 1px 0 rgba(255, 244, 214, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    text-align: center;
+  }
+
+  .card-hero-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    border: 1px solid rgba(246, 216, 143, 0.32);
+    margin-bottom: 18px;
+  }
+
+  .card-inner {
+    padding: 2px 10px 14px;
+  }
+  .card-year {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 9vw, 42px);
+    font-weight: 700;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #fff6de 0%, var(--gold) 52%, var(--gold-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 0.04em;
+  }
+  .card-en {
+    margin: 4px 0 16px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--muted);
+  }
+  .card-to {
+    margin: 0 0 12px;
+    font-family: var(--font-serif-kr);
+    font-size: 18.5px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .card-msg {
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.78;
+    color: var(--cream);
+    white-space: pre-line;
+    word-break: keep-all;
+  }
+  .card-from {
+    margin: 0;
+    font-family: var(--font-serif-kr);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .card-from strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .btn {
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary {
+    flex: 1.25;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  .btn-ghost {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--cream);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Edit Modal Sheet */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 460px;
+    background: #2f2017;
+    color: var(--cream);
+    border-top-left-radius: 26px;
+    border-top-right-radius: 26px;
+    border: 1px solid var(--card-border);
+    border-bottom: none;
+    padding: 22px 20px max(24px, env(safe-area-inset-bottom));
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-backdrop.open .sheet { transform: translateY(0); }
+  .sheet-title {
+    margin: 0 0 16px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .field {
+    margin-bottom: 13px;
+    text-align: left;
+  }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 11px 13px;
+    outline: none;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--gold);
+  }
+  .field textarea {
+    min-height: 116px;
+    resize: none;
+    line-height: 1.55;
+  }
+  .sheet-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .hero-center { max-width: 480px; }
+    .greeting-card { max-width: 460px; }
+    .modal-backdrop { align-items: center; }
+    .sheet {
+      border-radius: 26px;
+      border-bottom: 1px solid var(--card-border);
+      transform: translateY(20px) scale(0.96);
+    }
+    .modal-backdrop.open .sheet { transform: translateY(0) scale(1); }
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="sun-glow" aria-hidden="true"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Landing Header -->
+  <header class="hero-header">
+    <div class="badge">✦ 2027 HAPPY NEW YEAR ✦</div>
+    <h1 class="hero-title"><span id="hero-recipient">소중한 분께</span>,<br><span class="gold-num">2027</span> 새해 인사</h1>
+    <p class="hero-sub">어린양 세 마리를 탭해 새해 카드를 열어 보세요</p>
+  </header>
+
+  <!-- Center Frame -->
+  <main class="hero-center">
+    <div class="art-frame" id="art-frame" role="button" tabindex="0" aria-label="새해 카드 열기">
+      <img src="lambs.jpg" alt="Dragon, J-SUN, LJS 금 목걸이를 한 귀여운 어린양 세 마리">
+      <span class="tap-hint">톡! 탭해서 열기 ✨</span>
+    </div>
+
+    <div class="lamb-tags" aria-hidden="true">
+      <span class="lamb-tag">Dragon</span>
+      <span class="lamb-tag">J-SUN</span>
+      <span class="lamb-tag">LJS</span>
+    </div>
+
+    <button class="open-btn" id="open-btn" type="button">새해 인사 카드 열기</button>
+  </main>
+
+  <footer class="hero-footer">
+    <p class="sender-line">2027 새해 · <strong id="hero-sender">더지원의 재간둥이</strong> 드림</p>
+  </footer>
+
+  <!-- Revealed Greeting Card -->
+  <section class="card-overlay" id="card-overlay" aria-live="polite">
+    <article class="greeting-card">
+      <img class="card-hero-img" src="lambs.jpg" alt="Dragon, J-SUN, LJS 어린양 세 마리 새해 일러스트">
+      <div class="card-inner">
+        <h2 class="card-year">2027</h2>
+        <p class="card-en">HAPPY NEW YEAR</p>
+
+        <p class="card-to" id="card-to">소중한 분께</p>
+        <p class="card-msg" id="card-msg">사랑하는 더지원 식구 여러분~
+따뜻한 햇살 아래 세 마리 어린양처럼
+2027년 한 해에도 서로의 곁에서
+웃음과 행복이 가득하길 바랍니다.
+
+건강하고 평안한 매일이
+반짝이는 돈과 금은보화로 채워지길
+진심으로 응원합니다.</p>
+        <p class="card-from">2027 새해 · <strong id="card-from-name">더지원의 재간둥이</strong> 드림</p>
+      </div>
+    </article>
+
+    <div class="card-actions">
+      <button class="btn btn-ghost" id="replay-btn" type="button">↻ 다시 보기</button>
+      <button class="btn btn-primary" id="edit-btn" type="button">문구 꾸미기</button>
+    </div>
+  </section>
+</div>
+
+<!-- Personalize Modal -->
+<div class="modal-backdrop" id="modal">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h3 class="sheet-title" id="sheet-title">새해 카드 문구 꾸미기</h3>
+    <div class="field">
+      <label for="in-to">받는 분</label>
+      <input id="in-to" type="text" maxlength="32" placeholder="예: 소중한 분께">
+    </div>
+    <div class="field">
+      <label for="in-msg">새해 인사 본문</label>
+      <textarea id="in-msg" maxlength="280" placeholder="따뜻한 새해 덕담을 적어 보세요"></textarea>
+    </div>
+    <div class="field">
+      <label for="in-from">보내는 사람</label>
+      <input id="in-from" type="text" maxlength="32" placeholder="예: Dragon · J-SUN · LJS">
+    </div>
+    <div class="sheet-actions">
+      <button class="btn btn-ghost" id="cancel-edit" type="button">취소</button>
+      <button class="btn btn-primary" id="save-edit" type="button">저장하고 보기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DEFAULTS = {
+    to: '소중한 분께',
+    msg: `사랑하는 더지원 식구 여러분~\n따뜻한 햇살 아래 세 마리 어린양처럼\n2027년 한 해에도 서로의 곁에서\n웃음과 행복이 가득하길 바랍니다.\n\n건강하고 평안한 매일이\n반짝이는 돈과 금은보화로 채워지길\n진심으로 응원합니다.`,
+    from: '더지원의 재간둥이'
+  };
+
+  const stage = document.getElementById('stage');
+  const artFrame = document.getElementById('art-frame');
+  const openBtn = document.getElementById('open-btn');
+  const replayBtn = document.getElementById('replay-btn');
+  const editBtn = document.getElementById('edit-btn');
+  const modal = document.getElementById('modal');
+  const inTo = document.getElementById('in-to');
+  const inMsg = document.getElementById('in-msg');
+  const inFrom = document.getElementById('in-from');
+  const saveEdit = document.getElementById('save-edit');
+  const cancelEdit = document.getElementById('cancel-edit');
+
+  function safeGet(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v !== null ? v : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (_) {}
+  }
+
+  function applyContent() {
+    const to = safeGet('lamb2027_to', DEFAULTS.to);
+    const msg = safeGet('lamb2027_msg', DEFAULTS.msg);
+    const from = safeGet('lamb2027_from', DEFAULTS.from);
+
+    document.getElementById('hero-recipient').textContent = to;
+    document.getElementById('card-to').textContent = to;
+    document.getElementById('card-msg').textContent = msg;
+    document.getElementById('hero-sender').textContent = from;
+    document.getElementById('card-from-name').textContent = from;
+  }
+  applyContent();
+
+  // Gentle golden bell chime sound
+  function playChime() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      const notes = [587.33, 739.99, 880, 1174.66]; // warm D major shimmer
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const t = now + idx * 0.085;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.12, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 1.0);
+      });
+    } catch (_) {}
+  }
+
+  // Canvas Ambient Motes & Fireworks
+  const canvas = document.getElementById('fx-canvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0;
+  let motes = [];
+  let sparks = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.width = window.innerWidth * dpr;
+    H = canvas.height = window.innerHeight * dpr;
+    motes = Array.from({ length: 36 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: (Math.random() * 2 + 0.8) * dpr,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -(Math.random() * 0.32 + 0.1),
+      a: Math.random() * 0.52 + 0.18
+    }));
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function burstFireworks(cx, cy, count = 64) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const palette = ['#fff3cf', '#f6d88f', '#f0b865', '#ffffff', '#ffe5b0'];
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+      const spd = (Math.random() * 5.8 + 1.8) * dpr;
+      sparks.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.2,
+        r: (Math.random() * 3.0 + 1.3) * dpr,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        life: 1,
+        decay: Math.random() * 0.015 + 0.012
+      });
+    }
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const m of motes) {
+      m.x += m.vx;
+      m.y += m.vy;
+      if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 232, 178, ${m.a})`;
+      ctx.fill();
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.x += s.vx;
+      s.y += s.vy;
+      s.vy += 0.12;
+      s.vx *= 0.985;
+      s.life -= s.decay;
+      if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = s.life;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  let busy = false;
+  function openCard() {
+    if (busy || stage.classList.contains('revealed')) return;
+    busy = true;
+    artFrame.classList.add('bounce');
+    playChime();
+    burstFireworks(W * 0.5, H * 0.4, 52);
+
+    setTimeout(() => {
+      stage.classList.add('revealed');
+      burstFireworks(W * 0.3, H * 0.24, 48);
+      burstFireworks(W * 0.72, H * 0.26, 48);
+    }, 360);
+
+    setTimeout(() => {
+      burstFireworks(W * 0.5, H * 0.18, 42);
+      artFrame.classList.remove('bounce');
+      busy = false;
+    }, 820);
+  }
+
+  artFrame.addEventListener('click', openCard);
+  openBtn.addEventListener('click', openCard);
+  artFrame.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); }
+  });
+
+  replayBtn.addEventListener('click', () => {
+    stage.classList.remove('revealed');
+  });
+
+  editBtn.addEventListener('click', () => {
+    inTo.value = safeGet('lamb2027_to', DEFAULTS.to);
+    inMsg.value = safeGet('lamb2027_msg', DEFAULTS.msg);
+    inFrom.value = safeGet('lamb2027_from', DEFAULTS.from);
+    modal.classList.add('open');
+  });
+  cancelEdit.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+  saveEdit.addEventListener('click', () => {
+    safeSet('lamb2027_to', inTo.value.trim() || DEFAULTS.to);
+    safeSet('lamb2027_msg', inMsg.value.trim() || DEFAULTS.msg);
+    safeSet('lamb2027_from', inFrom.value.trim() || DEFAULTS.from);
+    applyContent();
+    modal.classList.remove('open');
+    burstFireworks(W * 0.5, H * 0.32, 48);
+  });
+})();
+</script>
+</body>
+</html>
